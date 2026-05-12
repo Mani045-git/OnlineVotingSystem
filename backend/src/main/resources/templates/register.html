@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>OVS · Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+  --gold:#d5b27c;
+  --gold-soft:#e6cfa5;
+  --gold-dim:#a88850;
+
+  --bg:#070809;
+  --text:#f1f2f3;
+  --muted:#7a8290;
+
+  --font-body:'DM Sans',sans-serif;
+  --font-lux:'Cormorant Garamond',serif;
+
+  --glow:0 0 30px rgba(213,178,124,.22);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:var(--font-body);
+
+  background:
+    radial-gradient(circle at top left, rgba(213,178,124,.12), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(59,143,255,.10), transparent 30%),
+    #070809;
+
+  color:var(--text);
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+}
+
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(160px);
+  opacity:.15;
+  z-index:0;
+}
+
+.o1{
+  width:500px;
+  height:500px;
+  background:var(--gold);
+  top:-120px;
+  left:-120px;
+}
+
+.o2{
+  width:350px;
+  height:350px;
+  background:#3b8fff;
+  bottom:-100px;
+  right:-80px;
+}
+
+.register-card{
+  position:relative;
+  z-index:2;
+
+  width:100%;
+  max-width:470px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12,14,17,.96),
+      rgba(18,20,24,.92)
+    );
+
+  border:1px solid rgba(255,255,255,.06);
+
+  border-radius:28px;
+
+  padding:42px 36px;
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.65),
+    0 0 0 1px rgba(255,255,255,.03);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  margin-bottom:30px;
+}
+
+.brand-icon{
+  width:52px;
+  height:52px;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1d1811,
+      #302516
+    );
+
+  border:1px solid var(--gold-soft);
+
+  display:grid;
+  place-items:center;
+
+  font-size:22px;
+
+  box-shadow:var(--glow);
+}
+
+.brand-name{
+  font-family:var(--font-lux);
+  font-size:28px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.brand-sub{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+h1{
+  font-family:var(--font-lux);
+  font-size:40px;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+
+.sub{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:28px;
+  line-height:1.6;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+input,
+select{
+  width:100%;
+
+  padding:15px 16px;
+
+  border-radius:14px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  background:rgba(255,255,255,.03);
+
+  color:var(--text);
+
+  font-size:14px;
+  font-family:var(--font-body);
+
+  outline:none;
+
+  transition:.25s;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,.32);
+}
+
+input:focus,
+select:focus{
+  border-color:var(--gold-dim);
+
+  background:rgba(255,255,255,.05);
+
+  box-shadow:
+    0 0 0 3px rgba(213,178,124,.10),
+    0 0 20px rgba(213,178,124,.08);
+}
+
+select option{
+  background:#111;
+  color:var(--gold-soft);
+}
+
+.btn-register{
+  margin-top:8px;
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3d2f1c,
+      #21170f
+    );
+
+  border:1px solid var(--gold-soft);
+
+  color:var(--gold);
+
+  font-size:15px;
+  font-weight:800;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.btn-register:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(213,178,124,.15),
+    var(--glow);
+}
+
+.footer-text{
+  margin-top:24px;
+
+  text-align:center;
+
+  font-size:13px;
+
+  color:var(--muted);
+}
+
+.footer-text a{
+  color:var(--gold-dim);
+  text-decoration:none;
+  font-weight:600;
+}
+
+.footer-text a:hover{
+  color:var(--gold);
+}
+
+@media(max-width:550px){
+
+  .register-card{
+    width:92%;
+    padding:34px 24px;
+  }
+
+  h1{
+    font-size:34px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="register-card">
+
+  <div class="brand">
+
+    <div class="brand-icon">
+      🗳️
+    </div>
+
+    <div>
+      <div class="brand-name">OVS</div>
+      <div class="brand-sub">Online Voting System</div>
+    </div>
+
+  </div>
+
+  <h1>Create Account</h1>
+
+  <p class="sub">
+    Register securely to access the online voting portal.
+  </p>
+
+  <!-- BACKEND CONNECTED FORM -->
+
+  <form action="/saveUser" method="post">
+
+    <div class="field">
+      <label>Username</label>
+
+      <input
+        type="text"
+        name="username"
+        placeholder="Enter username"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>Email Address</label>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Create password"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>Role</label>
+
+      <select name="role" required>
+        <option value="">— Select Role —</option>
+        <option value="VOTER">🗳️ Voter</option>
+        <option value="ADMIN">🛡️ Admin</option>
+        <option value="CANDIDATE">👤 Candidate</option>
+        <option value="OFFICER">📋 Officer</option>
+      </select>
+    </div>
+
+    <button class="btn-register" type="submit">
+      Register →
+    </button>
+
+  </form>
+
+  <div class="footer-text">
+    Already have an account?
+    <a th:href="@{/login}">Login</a>
+  </div>
+
+</div>
+
+</body>
+</html>

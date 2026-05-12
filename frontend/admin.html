@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Admin Panel</h2>
+
+<form>
+
+<label>Election Name</label>
+<input type="text" placeholder="Enter election name">
+
+<button type="submit">
+Create Election
+</button>
+
+</form>
+
+<br>
+
+<form>
+
+<label>Candidate Name</label>
+<input type="text" placeholder="Enter candidate">
+
+<label>Party Name</label>
+<input type="text" placeholder="Enter party">
+
+<button type="submit">
+Add Candidate
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

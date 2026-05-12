@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>OVS · Election Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+  --gold:#d5b27c;
+  --gold-soft:#e6cfa5;
+  --gold-dim:#a88850;
+
+  --bg:#070809;
+  --text:#f1f2f3;
+  --muted:#9aa1ad;
+
+  --font-body:'DM Sans',sans-serif;
+  --font-lux:'Cormorant Garamond',serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:var(--font-body);
+
+  min-height:100vh;
+
+  background:
+    linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.84)),
+    url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1600')
+    center/cover no-repeat fixed;
+
+  color:var(--text);
+}
+
+/* NAVBAR */
+
+.navbar{
+  width:100%;
+  padding:22px 60px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:rgba(0,0,0,.30);
+
+  backdrop-filter:blur(10px);
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:34px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.nav-links{
+  display:flex;
+  gap:24px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+  padding:70px 60px 40px;
+}
+
+.hero h1{
+  font-size:64px;
+  color:var(--gold-soft);
+  margin-bottom:15px;
+}
+
+.hero p{
+  max-width:850px;
+  line-height:1.9;
+  color:#ddd;
+  font-size:18px;
+}
+
+/* RESULTS */
+
+.results{
+  padding:20px 60px 70px;
+}
+
+.section-title{
+  font-size:38px;
+  color:var(--gold-soft);
+  margin-bottom:35px;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-box{
+  background:#184d2d;
+
+  border:1px solid #2cbf67;
+
+  color:#d8ffe5;
+
+  padding:18px;
+
+  border-radius:16px;
+
+  margin-bottom:35px;
+
+  text-align:center;
+
+  font-size:18px;
+
+  font-weight:700;
+}
+
+/* RESULT CARDS */
+
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+
+.result-card{
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  padding:35px;
+
+  transition:.35s;
+}
+
+.result-card:hover{
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.45);
+}
+
+.party{
+  font-size:14px;
+  color:var(--gold-dim);
+  margin-bottom:10px;
+}
+
+.result-card h2{
+  font-size:30px;
+  color:var(--gold-soft);
+  margin-bottom:16px;
+}
+
+.votes{
+  font-size:50px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.progress{
+  width:100%;
+  height:14px;
+
+  background:rgba(255,255,255,.08);
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  margin-bottom:14px;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d5b27c,
+      #f0d4a6
+    );
+
+  border-radius:30px;
+}
+
+.percent{
+  color:#ddd;
+  font-size:15px;
+}
+
+/* WINNER */
+
+.winner-box{
+  margin-top:45px;
+
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  padding:35px;
+
+  text-align:center;
+}
+
+.winner-box h2{
+  font-size:42px;
+  color:var(--gold-soft);
+  margin-bottom:18px;
+}
+
+.winner-box p{
+  color:#ddd;
+  line-height:1.8;
+  font-size:17px;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  padding:22px;
+
+  background:rgba(0,0,0,.30);
+
+  border-top:1px solid rgba(255,255,255,.08);
+
+  color:#bbb;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .navbar{
+    padding:20px;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .hero{
+    padding:40px 20px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .results{
+    padding:20px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+  <div class="logo">
+    🗳️ OVS Results
+  </div>
+
+  <div class="nav-links">
+
+    <a th:href="@{/}">
+      Home
+    </a>
+
+    <a th:href="@{/dashboard}">
+      Dashboard
+    </a>
+
+    <a th:href="@{/vote}">
+      Vote
+    </a>
+
+    <a th:href="@{/admin}">
+      Admin
+    </a>
+
+    <a th:href="@{/login}">
+      Logout
+    </a>
+
+  </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <h1>
+    Election Results
+  </h1>
+
+  <p>
+    View live election results securely and transparently.
+  </p>
+
+</section>
+
+<!-- RESULTS -->
+
+<section class="results">
+
+  <!-- SUCCESS MESSAGE -->
+
+  <div
+    th:if="${message}"
+    class="success-box">
+
+    <span th:text="${message}"></span>
+
+  </div>
+
+  <h2 class="section-title">
+    Live Vote Count
+  </h2>
+
+  <div class="result-grid">
+
+    <!-- Candidate 1 -->
+
+    <div class="result-card">
+
+      <div class="party">
+        Democratic Alliance
+      </div>
+
+      <h2>
+        AADARI MANIKANTA
+      </h2>
+
+      <div class="votes">
+        12,450
+      </div>
+
+      <div class="progress">
+        <span style="width:72%"></span>
+      </div>
+
+      <div class="percent">
+        72% Votes
+      </div>
+
+    </div>
+
+    <!-- Candidate 2 -->
+
+    <div class="result-card">
+
+      <div class="party">
+        National Progress Party
+      </div>
+
+      <h2>
+        AKULA N.S.TANOOJ
+      </h2>
+
+      <div class="votes">
+        8,940
+      </div>
+
+      <div class="progress">
+        <span style="width:51%"></span>
+      </div>
+
+      <div class="percent">
+        51% Votes
+      </div>
+
+    </div>
+
+    <!-- Candidate 3 -->
+
+    <div class="result-card">
+
+      <div class="party">
+        People's Vision Front
+      </div>
+
+      <h2>
+        SHAIK MABHU SUBHANI
+      </h2>
+
+      <div class="votes">
+        6,780
+      </div>
+
+      <div class="progress">
+        <span style="width:39%"></span>
+      </div>
+
+      <div class="percent">
+        39% Votes
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- WINNER -->
+
+  <div class="winner-box">
+
+    <h2>
+      🏆 Current Leading Candidate
+    </h2>
+
+    <p>
+      AADARI MANIKANTA is currently leading the election
+      with the highest number of votes.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+  © 2026 Online Voting System | Election Results Portal
+</div>
+
+</body>
+</html>

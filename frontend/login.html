@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"></html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OVS · Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+  --gold:#d5b27c;
+  --gold-soft:#e6cfa5;
+  --gold-dim:#a88850;
+  --glow:0 0 28px rgba(213,178,124,0.45);
+
+  --bg:#070809;
+  --card:rgba(14,16,20,0.70);
+  --border:rgba(255,255,255,0.09);
+
+  --muted:#7a8290;
+  --text:#f1f2f3;
+
+  --font-body:'DM Sans',sans-serif;
+  --font-lux:'Cormorant Garamond',serif;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+/* Background Orbs */
+
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(160px);
+  opacity:.18;
+  z-index:0;
+}
+
+.o1{
+  width:520px;
+  height:520px;
+  background:var(--gold);
+  top:-140px;
+  left:-120px;
+}
+
+.o2{
+  width:400px;
+  height:400px;
+  background:#3b8fff;
+  bottom:-100px;
+  right:-80px;
+}
+
+/* Main Wrapper */
+
+.wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1150px;
+  min-height:620px;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  border-radius:28px;
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  background:rgba(10,12,15,.78);
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.75),
+    0 0 0 1px rgba(255,255,255,.03);
+}
+
+/* LEFT */
+
+.left{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(8,10,12,.96),
+      rgba(15,17,20,.92)
+    );
+
+  padding:54px 46px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:22px;
+
+  position:relative;
+  z-index:2;
+}
+
+/* RIGHT */
+
+.right{
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  padding:60px 54px;
+
+  isolation:isolate;
+}
+
+/* LIGHTER BACKGROUND IMAGE */
+
+.right::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,.30),
+      rgba(0,0,0,.30)
+    ),
+    url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1400")
+    center/cover no-repeat;
+
+  opacity:.55;
+
+  filter:
+    brightness(1.15)
+    contrast(1.05)
+    saturate(1.05);
+
+  transform:scale(1.02);
+
+  z-index:-2;
+}
+
+/* GOLD OVERLAY */
+
+.right::after{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15,10,4,.30),
+      rgba(10,8,4,.18)
+    );
+
+  z-index:-1;
+}
+
+/* BRAND */
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-icon{
+  width:50px;
+  height:50px;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1a1610,
+      #2c2418
+    );
+
+  border:1px solid var(--gold-soft);
+
+  display:grid;
+  place-items:center;
+
+  font-size:20px;
+
+  box-shadow:var(--glow);
+}
+
+.brand-name{
+  font-family:var(--font-lux);
+  font-size:26px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.brand-sub{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+/* HEADINGS */
+
+h1{
+  font-family:var(--font-lux);
+  font-size:38px;
+  font-weight:700;
+  color:var(--gold);
+  line-height:1.1;
+}
+
+.sub{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:6px;
+}
+
+/* FORM */
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+input,
+select{
+  width:100%;
+
+  background:rgba(255,255,255,.03);
+
+  border:1px solid rgba(255,255,255,.07);
+
+  color:var(--text);
+
+  padding:14px 16px;
+
+  border-radius:14px;
+
+  font-size:14px;
+  font-family:var(--font-body);
+  font-weight:500;
+
+  outline:none;
+
+  transition:.25s;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,.35);
+}
+
+input:focus,
+select:focus{
+  border-color:var(--gold-dim);
+
+  background:rgba(255,255,255,.05);
+
+  box-shadow:
+    0 0 0 3px rgba(213,178,124,.12),
+    0 0 18px rgba(213,178,124,.08);
+}
+
+select option{
+  background:#111;
+  color:var(--gold-soft);
+}
+
+/* BUTTONS */
+
+.btn-main{
+  width:100%;
+
+  padding:15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3a2d1a,
+      #20170f
+    );
+
+  border:1px solid var(--gold-soft);
+
+  color:var(--gold);
+
+  font-weight:800;
+  font-size:15px;
+  font-family:var(--font-body);
+
+  border-radius:15px;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.btn-main:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(213,178,124,.15),
+    var(--glow);
+}
+
+.btn-ghost{
+  width:100%;
+  padding:14px;
+
+  background:transparent;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:var(--muted);
+
+  font-weight:700;
+  font-size:13px;
+
+  font-family:var(--font-body);
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.btn-ghost:hover{
+  border-color:var(--gold-dim);
+  color:var(--gold);
+}
+
+/* LINKS */
+
+.links{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+.links a{
+  color:var(--gold-dim);
+  text-decoration:none;
+  transition:.15s;
+}
+
+.links a:hover{
+  color:var(--gold);
+}
+
+/* DIVIDER */
+
+.divider{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.divider hr{
+  flex:1;
+  border:none;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.divider span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ALERT */
+
+.alert{
+  display:none;
+
+  background:rgba(220,50,50,.12);
+
+  border:1px solid rgba(220,50,50,.3);
+
+  color:#ff7070;
+
+  padding:10px 14px;
+
+  border-radius:10px;
+
+  font-size:13px;
+}
+
+.alert.show{
+  display:block;
+}
+
+/* RIGHT CONTENT */
+
+.tagline{
+  font-family:var(--font-lux);
+
+  font-size:58px;
+  font-weight:700;
+
+  color:#f0d4a6;
+
+  line-height:1.02;
+
+  max-width:430px;
+
+  text-shadow:
+    0 2px 10px rgba(0,0,0,.55);
+
+  position:relative;
+  z-index:2;
+}
+
+.tagline span{
+  display:block;
+}
+
+.right-sub{
+  color:rgba(255,235,210,.86);
+
+  font-size:15px;
+
+  margin-top:20px;
+
+  line-height:1.8;
+
+  max-width:500px;
+
+  position:relative;
+  z-index:2;
+}
+
+.feat{
+  list-style:none;
+
+  margin-top:28px;
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+
+  position:relative;
+  z-index:2;
+}
+
+.feat li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  font-size:14px;
+
+  color:rgba(255,240,220,.92);
+}
+
+.feat li::before{
+  content:'✦';
+  color:var(--gold);
+  font-size:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .wrap{
+    max-width:95%;
+  }
+
+  .tagline{
+    font-size:48px;
+  }
+}
+
+@media(max-width:680px){
+
+  .wrap{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+
+  .right{
+    display:none;
+  }
+
+  .left{
+    padding:42px 26px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="wrap">
+
+  <!-- LEFT -->
+
+  <div class="left">
+
+    <div class="brand">
+      <div class="brand-icon">🗳️</div>
+
+      <div>
+        <div class="brand-name">OVS</div>
+        <div class="brand-sub">Online Voting System</div>
+      </div>
+    </div>
+
+    <div>
+      <h1>Secure Login</h1>
+      <p class="sub">
+        Access your portal with verified credentials.
+      </p>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <form
+      onsubmit="return doLogin(event)"
+      autocomplete="off"
+      style="display:flex;flex-direction:column;gap:14px"
+    >
+
+      <div class="field">
+        <label>Voter ID</label>
+
+        <input
+          id="vid"
+          type="text"
+          placeholder="e.g. APZ1234567"
+          maxlength="10"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+
+        <input
+          id="pass"
+          type="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label>Login As</label>
+
+        <select id="role" required>
+          <option value="">— Select Role —</option>
+          <option value="voter">🗳️ Voter</option>
+          <option value="admin">🛡️ Election Admin</option>
+          <option value="candidate">👤 Candidate</option>
+          <option value="officer">📋 Returning Officer</option>
+          <option value="observer">👁️ Election Observer</option>
+          <option value="auditor">🔍 Auditor</option>
+        </select>
+      </div>
+
+      <button class="btn-main" type="submit">
+        Login →
+      </button>
+
+      <div class="divider">
+        <hr/>
+        <span>or</span>
+        <hr/>
+      </div>
+
+      <button
+        class="btn-ghost"
+        type="button"
+        onclick="guestLogin()"
+      >
+        Continue as Guest Observer
+      </button>
+
+    </form>
+
+    <div class="links">
+  <a th:href="@{/register}">New voter? Register here</a>
+  <a href="#">Forgot credentials?</a>
+</div>
+
+  </div>
+
+  <!-- RIGHT -->
+
+  <div class="right">
+
+    <div class="tagline">
+      Every Vote
+      <span>Shapes the</span>
+      <span>Nation.</span>
+    </div>
+
+    <p class="right-sub">
+      A secure, transparent, and tamper-proof digital election
+      platform giving every eligible citizen the power to vote.
+    </p>
+
+    <ul class="feat">
+      <li>End-to-end encrypted ballot submission</li>
+      <li>Biometric & Voter ID verification</li>
+      <li>Real-time turnout & result analytics</li>
+      <li>Full audit trail for every vote cast</li>
+      <li>Accessible across all devices</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<script>
+
+const DEST = {
+  voter:'vote.html',
+  admin:'admin.html',
+  candidate:'dashboard.html',
+  officer:'admin.html',
+  observer:'dashboard.html',
+  auditor:'dashboard.html'
+};
+
+function showAlert(msg){
+
+  const a = document.getElementById('alertBox');
+
+  a.textContent = msg;
+
+  a.classList.add('show');
+
+  setTimeout(() => {
+    a.classList.remove('show');
+  },3500);
+}
+
+function doLogin(e){
+
+  e.preventDefault();
+
+  const vid = (
+    document.getElementById('vid').value || ''
+  ).trim().toUpperCase();
+
+  const pass = (
+    document.getElementById('pass').value || ''
+  ).trim();
+
+  const role = document.getElementById('role').value;
+
+  if(!/^[A-Z]{3}[0-9]{7}$/.test(vid)){
+
+    showAlert(
+      'Invalid Voter ID — 3 uppercase letters + 7 digits (e.g. APZ1234567)'
+    );
+
+    return false;
+  }
+
+  if(pass.length < 4){
+
+    showAlert(
+      'Password must be at least 4 characters'
+    );
+
+    return false;
+  }
+
+  if(!role){
+
+    showAlert(
+      'Please select your role'
+    );
+
+    return false;
+  }
+
+  localStorage.setItem(
+    'ovs-user',
+    JSON.stringify({
+      vid,
+      role,
+      name:'Voter ' + vid.slice(-4)
+    })
+  );
+
+  window.location.href = DEST[role] || 'dashboard.html';
+
+  return false;
+}
+
+function guestLogin(){
+
+  localStorage.setItem(
+    'ovs-user',
+    JSON.stringify({
+      vid:'GUEST',
+      role:'observer',
+      name:'Guest'
+    })
+  );
+
+  window.location.href='dashboard.html';
+}
+
+</script>
+
+</body>
+</html>

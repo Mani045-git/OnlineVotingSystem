@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cast Your Vote</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  color:white;
+  overflow-x:hidden;
+
+  background:
+    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.84)),
+    url('https://images.unsplash.com/photo-1541872705-1f73c6400ec9?q=80&w=1600')
+    center/cover no-repeat fixed;
+}
+
+/* NAVBAR */
+
+.navbar{
+  width:100%;
+  padding:22px 60px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:34px;
+  font-weight:700;
+  color:#f0d4a6;
+}
+
+.nav-links{
+  display:flex;
+  gap:22px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#f0d4a6;
+}
+
+/* MAIN */
+
+.main{
+  width:100%;
+  min-height:88vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px;
+}
+
+/* VOTE BOX */
+
+.vote-container{
+  width:100%;
+  max-width:950px;
+
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:28px;
+
+  backdrop-filter:blur(12px);
+
+  padding:45px;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.45);
+}
+
+.vote-title{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.vote-title h1{
+  font-size:52px;
+  color:#f0d4a6;
+  margin-bottom:10px;
+}
+
+.vote-title p{
+  color:#ddd;
+  font-size:17px;
+  line-height:1.8;
+}
+
+/* MESSAGE */
+
+.message{
+  margin-bottom:25px;
+
+  background:rgba(0,255,120,.12);
+
+  border:1px solid rgba(0,255,120,.25);
+
+  padding:18px;
+
+  border-radius:14px;
+
+  color:#9dffb8;
+
+  text-align:center;
+
+  font-weight:600;
+}
+
+/* ERROR */
+
+.error{
+  margin-bottom:25px;
+
+  background:rgba(255,0,0,.12);
+
+  border:1px solid rgba(255,0,0,.25);
+
+  padding:18px;
+
+  border-radius:14px;
+
+  color:#ffb3b3;
+
+  text-align:center;
+
+  font-weight:600;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:22px;
+
+  margin-bottom:35px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.06);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:22px;
+
+  padding:25px;
+
+  text-align:center;
+}
+
+.stat-card h2{
+  color:#f0d4a6;
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.stat-card p{
+  color:#ddd;
+}
+
+/* CANDIDATES */
+
+.candidate-list{
+  display:grid;
+  gap:22px;
+}
+
+.candidate{
+  background:rgba(255,255,255,.06);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:22px;
+
+  padding:24px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  transition:.3s;
+}
+
+.candidate:hover{
+  transform:translateY(-5px);
+
+  background:rgba(255,255,255,.09);
+}
+
+.candidate-info{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.avatar{
+  width:75px;
+  height:75px;
+
+  border-radius:50%;
+
+  background:#d5b27c;
+
+  color:#111;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:30px;
+  font-weight:700;
+}
+
+.candidate h2{
+  color:#f0d4a6;
+  margin-bottom:6px;
+}
+
+.candidate p{
+  color:#ddd;
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* BUTTON */
+
+.vote-btn{
+  padding:14px 28px;
+
+  border:none;
+  border-radius:12px;
+
+  background:#d5b27c;
+  color:#111;
+
+  font-weight:700;
+  font-size:15px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.vote-btn:hover{
+  transform:scale(1.05);
+
+  box-shadow:
+    0 10px 20px rgba(0,0,0,.35);
+}
+
+/* NOTICE */
+
+.notice{
+  margin-top:35px;
+
+  background:rgba(255,255,255,.06);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:22px;
+
+  padding:30px;
+
+  line-height:1.9;
+
+  color:#ddd;
+}
+
+.notice h2{
+  color:#f0d4a6;
+  margin-bottom:15px;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  padding:20px;
+
+  background:rgba(0,0,0,.25);
+
+  border-top:1px solid rgba(255,255,255,.08);
+
+  color:#bbb;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .navbar{
+    padding:20px;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .vote-title h1{
+    font-size:38px;
+  }
+
+  .candidate{
+    flex-direction:column;
+    gap:18px;
+    text-align:center;
+  }
+
+  .candidate-info{
+    flex-direction:column;
+  }
+
+  .vote-container{
+    padding:25px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+  <div class="logo">
+    🗳️ OVS
+  </div>
+
+  <div class="nav-links">
+
+    <a th:href="@{/}">
+      Home
+    </a>
+
+    <a th:href="@{/dashboard}">
+      Dashboard
+    </a>
+
+    <a th:href="@{/result}">
+      Results
+    </a>
+
+    <a th:href="@{/admin}">
+      Admin
+    </a>
+
+    <a th:href="@{/login}">
+      Logout
+    </a>
+
+  </div>
+
+</div>
+
+<!-- MAIN -->
+
+<section class="main">
+
+  <div class="vote-container">
+
+    <div class="vote-title">
+
+      <h1>
+        Cast Your Vote
+      </h1>
+
+      <p>
+        Choose your preferred candidate securely and transparently.
+        Every vote is encrypted and counted accurately.
+      </p>
+
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div class="message" th:if="${message}">
+      <span th:text="${message}"></span>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+
+    <div class="error" th:if="${error}">
+      <span th:text="${error}"></span>
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <h2>3</h2>
+        <p>Total Candidates</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>89%</h2>
+        <p>Current Turnout</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Secure Monitoring</p>
+      </div>
+
+    </div>
+
+    <!-- CANDIDATES -->
+
+    <div class="candidate-list">
+
+      <!-- Candidate 1 -->
+
+      <form th:action="@{/voteCandidate}" method="post">
+
+        <input type="hidden"
+               name="candidateName"
+               value="AADARI MANIKANTA">
+
+        <input type="hidden"
+               name="username"
+               th:value="${username}">
+
+        <div class="candidate">
+
+          <div class="candidate-info">
+
+            <div class="avatar">
+              A
+            </div>
+
+            <div>
+              <h2>AADARI MANIKANTA</h2>
+
+              <p>
+                Party: Democratic Alliance
+                <br>
+                Focus: Digital Governance & Education
+              </p>
+            </div>
+
+          </div>
+
+          <button class="vote-btn" type="submit">
+            Vote
+          </button>
+
+        </div>
+
+      </form>
+
+      <!-- Candidate 2 -->
+
+      <form th:action="@{/voteCandidate}" method="post">
+
+        <input type="hidden"
+               name="candidateName"
+               value="AKULA N.S.TANOOJ">
+
+        <input type="hidden"
+               name="username"
+               th:value="${username}">
+
+        <div class="candidate">
+
+          <div class="candidate-info">
+
+            <div class="avatar">
+              S
+            </div>
+
+            <div>
+              <h2>AKULA N.S.TANOOJ</h2>
+
+              <p>
+                Party: National Progress Party
+                <br>
+                Focus: Employment & Innovation
+              </p>
+            </div>
+
+          </div>
+
+          <button class="vote-btn" type="submit">
+            Vote
+          </button>
+
+        </div>
+
+      </form>
+
+      <!-- Candidate 3 -->
+
+      <form th:action="@{/voteCandidate}" method="post">
+
+        <input type="hidden"
+               name="candidateName"
+               value="SHAIK MABHU SUBHANI">
+
+        <input type="hidden"
+               name="username"
+               th:value="${username}">
+
+        <div class="candidate">
+
+          <div class="candidate-info">
+
+            <div class="avatar">
+              R
+            </div>
+
+            <div>
+              <h2>SHAIK MABHU SUBHANI</h2>
+
+              <p>
+                Party: People's Vision Front
+                <br>
+                Focus: Infrastructure & Youth Welfare
+              </p>
+            </div>
+
+          </div>
+
+          <button class="vote-btn" type="submit">
+            Vote
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+
+      <h2>
+        Secure Voting Notice
+      </h2>
+
+      <p>
+        Your vote is confidential and securely encrypted.
+        Once submitted, votes cannot be changed.
+        One user can cast only one vote in the election.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+  © 2026 Online Voting System | Secure Digital Voting
+</div>
+
+</body>
+</html>

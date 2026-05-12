@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>OVS · Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+  --gold:#d5b27c;
+  --gold-soft:#e6cfa5;
+  --gold-dim:#a88850;
+  --glow:0 0 28px rgba(213,178,124,0.45);
+
+  --bg:#070809;
+  --muted:#7a8290;
+  --text:#f1f2f3;
+
+  --font-body:'DM Sans',sans-serif;
+  --font-lux:'Cormorant Garamond',serif;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(160px);
+  opacity:.18;
+  z-index:0;
+}
+
+.o1{
+  width:520px;
+  height:520px;
+  background:var(--gold);
+  top:-140px;
+  left:-120px;
+}
+
+.o2{
+  width:400px;
+  height:400px;
+  background:#3b8fff;
+  bottom:-100px;
+  right:-80px;
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1200px;
+  min-height:650px;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  border-radius:28px;
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  background:rgba(10,12,15,.88);
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.75),
+    0 0 0 1px rgba(255,255,255,.03);
+}
+
+.left{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(8,10,12,.97),
+      rgba(15,17,20,.94)
+    );
+
+  padding:54px 46px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:22px;
+}
+
+.right{
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+
+  padding:60px 54px;
+}
+
+.right::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,.45),
+      rgba(0,0,0,.45)
+    ),
+    url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1600")
+    center center/cover no-repeat;
+
+  opacity:.95;
+
+  z-index:-1;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-icon{
+  width:50px;
+  height:50px;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1a1610,
+      #2c2418
+    );
+
+  border:1px solid var(--gold-soft);
+
+  display:grid;
+  place-items:center;
+
+  font-size:20px;
+
+  box-shadow:var(--glow);
+}
+
+.brand-name{
+  font-family:var(--font-lux);
+  font-size:26px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.brand-sub{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+h1{
+  font-family:var(--font-lux);
+  font-size:38px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.sub{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:6px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+input,
+select{
+  width:100%;
+
+  background:rgba(255,255,255,.03);
+
+  border:1px solid rgba(255,255,255,.07);
+
+  color:var(--text);
+
+  padding:14px 16px;
+
+  border-radius:14px;
+
+  font-size:14px;
+
+  outline:none;
+}
+
+.btn-main{
+  width:100%;
+
+  padding:15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3a2d1a,
+      #20170f
+    );
+
+  border:1px solid var(--gold-soft);
+
+  color:var(--gold);
+
+  font-weight:800;
+  font-size:15px;
+
+  border-radius:15px;
+
+  cursor:pointer;
+}
+
+.links{
+  margin-top:10px;
+}
+
+.links a{
+  color:var(--gold-dim);
+  text-decoration:none;
+  font-size:14px;
+}
+
+.tagline{
+  font-family:var(--font-lux);
+
+  font-size:56px;
+  font-weight:700;
+
+  color:#f0d4a6;
+
+  line-height:1.05;
+
+  max-width:450px;
+}
+
+.right-sub{
+  color:rgba(255,235,210,.9);
+
+  font-size:15px;
+
+  margin-top:18px;
+
+  line-height:1.8;
+
+  max-width:500px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="wrap">
+
+  <!-- LEFT -->
+
+  <div class="left">
+
+    <div class="brand">
+
+      <div class="brand-icon">🗳️</div>
+
+      <div>
+        <div class="brand-name">OVS</div>
+        <div class="brand-sub">Online Voting System</div>
+      </div>
+
+    </div>
+
+    <div>
+
+      <h1>Secure Login</h1>
+
+      <p class="sub">
+        Access your portal with verified credentials.
+      </p>
+
+    </div>
+
+    <!-- LOGIN FORM -->
+
+    <form action="/loginUser" method="post"
+      autocomplete="off"
+      style="display:flex;flex-direction:column;gap:14px"
+    >
+
+      <div class="field">
+
+        <label>Username</label>
+
+        <input
+          type="text"
+          name="username"
+          placeholder="Enter username"
+          required
+        />
+
+      </div>
+
+      <div class="field">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+      </div>
+
+      <div class="field">
+
+        <label>Login As</label>
+
+        <select required>
+
+          <option value="">— Select Role —</option>
+
+          <option>🗳️ Voter</option>
+          <option>🛡️ Election Admin</option>
+          <option>👤 Candidate</option>
+
+        </select>
+
+      </div>
+
+      <button class="btn-main" type="submit">
+        Login →
+      </button>
+
+    </form>
+
+    <div class="links">
+
+      <a th:href="@{/register}">
+        New voter? Register here
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+
+  <div class="right">
+
+    <div class="tagline">
+      Every Vote
+      <br/>
+      Shapes the Nation.
+    </div>
+
+    <p class="right-sub">
+      Secure digital elections with transparency,
+      biometric verification, encrypted ballots,
+      and real-time analytics for the future of democracy.
+    </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

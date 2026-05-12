@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OVS Admin Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  color:white;
+  overflow-x:hidden;
+
+  background:
+    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1600')
+    center/cover no-repeat fixed;
+}
+
+/* NAVBAR */
+
+.navbar{
+  width:100%;
+  padding:22px 60px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+
+  border-bottom:1px solid rgba(255,255,255,.08);
+
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:32px;
+  font-weight:700;
+  color:#f0d4a6;
+}
+
+.nav-links{
+  display:flex;
+  gap:24px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#f0d4a6;
+}
+
+/* HERO */
+
+.hero{
+  width:100%;
+  padding:70px 60px 40px;
+}
+
+.hero h1{
+  font-size:62px;
+  color:#f0d4a6;
+  margin-bottom:18px;
+}
+
+.hero p{
+  max-width:820px;
+  line-height:1.9;
+  color:#ddd;
+  font-size:18px;
+}
+
+/* ADMIN CONTAINER */
+
+.admin-container{
+  padding:20px 60px 70px;
+}
+
+.section-title{
+  font-size:38px;
+  color:#f0d4a6;
+  margin-bottom:35px;
+}
+
+/* GRID */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+
+/* CARD */
+
+.card-link{
+  text-decoration:none;
+  color:white;
+}
+
+.card{
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:24px;
+
+  backdrop-filter:blur(12px);
+
+  padding:35px;
+
+  transition:.35s;
+
+  min-height:230px;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.45);
+}
+
+.card-icon{
+  font-size:48px;
+  margin-bottom:18px;
+}
+
+.card h2{
+  color:#f0d4a6;
+  margin-bottom:14px;
+  font-size:28px;
+}
+
+.card p{
+  color:#ddd;
+  line-height:1.8;
+  font-size:15px;
+}
+
+/* STATS */
+
+.stats{
+  margin-top:45px;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:22px;
+
+  padding:28px;
+
+  backdrop-filter:blur(10px);
+
+  text-align:center;
+}
+
+.stat-card h3{
+  font-size:42px;
+  color:#f0d4a6;
+  margin-bottom:10px;
+}
+
+.stat-card p{
+  color:#ddd;
+}
+
+/* INFO BOX */
+
+.info-box{
+  margin-top:45px;
+
+  background:rgba(255,255,255,.08);
+
+  border-radius:24px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(10px);
+
+  padding:35px;
+}
+
+.info-box h2{
+  color:#f0d4a6;
+  margin-bottom:15px;
+  font-size:34px;
+}
+
+.info-box p{
+  color:#ddd;
+  line-height:1.8;
+  font-size:16px;
+}
+
+/* TABLE */
+
+.table-box{
+  margin-top:45px;
+
+  background:rgba(255,255,255,.08);
+
+  border-radius:24px;
+
+  padding:30px;
+
+  overflow:auto;
+
+  backdrop-filter:blur(10px);
+}
+
+.table-box h2{
+  color:#f0d4a6;
+  margin-bottom:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+table th{
+  background:rgba(255,255,255,.12);
+  color:#f0d4a6;
+  padding:15px;
+  text-align:left;
+}
+
+table td{
+  padding:15px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  color:#eee;
+}
+
+.status{
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.active{
+  background:#1d7f38;
+}
+
+.pending{
+  background:#a26a00;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  padding:22px;
+
+  background:rgba(0,0,0,.35);
+
+  border-top:1px solid rgba(255,255,255,.08);
+
+  color:#bbb;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .navbar{
+    padding:20px;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .hero{
+    padding:40px 20px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .admin-container{
+    padding:20px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+  <div class="logo">
+    🛡️ OVS Admin
+  </div>
+
+  <div class="nav-links">
+
+    <a th:href="@{/}">
+      Home
+    </a>
+
+    <a th:href="@{/dashboard}">
+      Dashboard
+    </a>
+
+    <a th:href="@{/vote}">
+      Vote
+    </a>
+
+    <a th:href="@{/result}">
+      Results
+    </a>
+
+    <a th:href="@{/login}">
+      Logout
+    </a>
+
+  </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <h1>
+    Election Admin Panel
+  </h1>
+
+  <p>
+    Manage elections securely with complete control over voters,
+    candidates, analytics, election monitoring, and real-time results.
+    This panel gives administrators full authority to maintain a
+    transparent digital democracy system.
+  </p>
+
+</section>
+
+<!-- ADMIN PANELS -->
+
+<section class="admin-container">
+
+  <h2 class="section-title">
+    Admin Controls
+  </h2>
+
+  <div class="grid">
+
+    <!-- VOTERS -->
+
+    <a th:href="@{/register}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">👥</div>
+
+        <h2>Manage Voters</h2>
+
+        <p>
+          Add, edit, verify, or remove registered voters securely.
+        </p>
+
+      </div>
+
+    </a>
+
+    <!-- ELECTIONS -->
+
+    <a th:href="@{/vote}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">🗳️</div>
+
+        <h2>Manage Elections</h2>
+
+        <p>
+          Configure election candidates and monitor active voting.
+        </p>
+
+      </div>
+
+    </a>
+
+    <!-- RESULTS -->
+
+    <a th:href="@{/result}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">📊</div>
+
+        <h2>View Results</h2>
+
+        <p>
+          Access live election statistics and final voting reports.
+        </p>
+
+      </div>
+
+    </a>
+
+    <!-- SECURITY -->
+
+    <a th:href="@{/dashboard}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">🔐</div>
+
+        <h2>Security Center</h2>
+
+        <p>
+          Monitor authentication logs and system security alerts.
+        </p>
+
+      </div>
+
+    </a>
+
+    <!-- ANALYTICS -->
+
+    <a th:href="@{/dashboard}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">📈</div>
+
+        <h2>Analytics</h2>
+
+        <p>
+          Analyze turnout percentages and voter participation trends.
+        </p>
+
+      </div>
+
+    </a>
+
+    <!-- SETTINGS -->
+
+    <a th:href="@{/dashboard}" class="card-link">
+
+      <div class="card">
+
+        <div class="card-icon">⚙️</div>
+
+        <h2>System Settings</h2>
+
+        <p>
+          Configure election system settings and administrator controls.
+        </p>
+
+      </div>
+
+    </a>
+
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+    <div class="stat-card">
+      <h3>1520</h3>
+      <p>Total Voters</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>4</h3>
+      <p>Active Elections</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>89%</h3>
+      <p>Voting Turnout</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>24/7</h3>
+      <p>System Monitoring</p>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="table-box">
+
+    <h2>Recent Election Activity</h2>
+
+    <table>
+
+      <tr>
+        <th>Election</th>
+        <th>Status</th>
+        <th>Total Votes</th>
+      </tr>
+
+      <tr>
+        <td>Student Council Election</td>
+        <td><span class="status active">Active</span></td>
+        <td>845</td>
+      </tr>
+
+      <tr>
+        <td>State Committee Election</td>
+        <td><span class="status pending">Pending</span></td>
+        <td>0</td>
+      </tr>
+
+      <tr>
+        <td>District Chairman Election</td>
+        <td><span class="status active">Active</span></td>
+        <td>1220</td>
+      </tr>
+
+    </table>
+
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-box">
+
+    <h2>
+      Welcome Admin 👋
+    </h2>
+
+    <p>
+      You are logged into the Online Voting System administrator panel.
+      From here you can securely manage elections, voters, analytics,
+      and voting operations while ensuring transparency and integrity
+      across the platform.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+  © 2026 Online Voting System | Admin Control Panel
+</div>
+
+</body>
+</html>
